@@ -4,7 +4,7 @@ A compact, reproducible portfolio for exploratory data analysis and classical ma
 
 ## What is here
 
-- `data/customers.csv`: 20 generated customer-like rows with a documented schema.
+- `data/customers.csv`: 120 generated customer-like rows with a documented schema.
 - `src/portfolio/analysis.py`: summary statistics, correlations, and a stratified logistic-regression baseline.
 - `tests/`: behavior tests for input validation and model output.
 - `ROADMAP.md`: a 365-day, cross-project learning plan beginning **2026-12-11**.

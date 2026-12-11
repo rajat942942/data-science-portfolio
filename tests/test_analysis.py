@@ -11,7 +11,7 @@ DATA = Path(__file__).parents[1] / "data" / "customers.csv"
 def test_load_and_summarize_example_data():
     data = load_data(DATA)
     summary = summarize(data)
-    assert summary["rows"] == 20
+    assert summary["rows"] == 120
     assert "monthly_spend" in summary["columns"]
 
 
