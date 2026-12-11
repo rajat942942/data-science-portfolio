@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest a focused improvement to the portfolio example.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Problem or learning goal
+      description: What user need or learning outcome would this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: checkboxes
+    id: data
+    attributes:
+      label: Data and privacy
+      options:
+        - label: This proposal does not require committing personal data, credentials, or unlicensed data.
+          required: true
