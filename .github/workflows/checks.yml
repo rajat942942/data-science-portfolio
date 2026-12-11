@@ -1,0 +1,42 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 9 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  schedule-gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - id: gate
+        shell: bash
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          from datetime import date, datetime, timezone
+          start = date(2026, 12, 11)
+          today = datetime.now(timezone.utc).date()
+          offset = (today - start).days
+          enabled = 0 <= offset < 365 and offset % 2 == 0
+          print(f"run={'true' if enabled else 'false'}")
+          PY
+
+  test:
+    needs: schedule-gate
+    if: github.event_name != 'schedule' || needs.schedule-gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest
+      - run: PYTHONPATH=src python -m portfolio.analysis --data data/customers.csv
